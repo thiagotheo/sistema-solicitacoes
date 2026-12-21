@@ -1,0 +1,20 @@
+SISTEMA DE GESTÃO DE DOCUMENTOS CEJFB — ATUALIZAÇÃO
+
+1. Faça uma cópia de segurança da pasta atual, se houver arquivos próprios.
+2. Extraia o conteúdo deste ZIP na pasta do projeto C:\Sistema-CEJFB.
+3. Autorize a substituição de src/App.tsx, src/firebase.ts e src/style.css.
+4. O arquivo firestore.rules deve ser publicado no Firebase Console > Firestore Database > Regras.
+5. No terminal da pasta do projeto, execute:
+   npm install
+   npm run dev
+
+LOGIN
+Use o e-mail e a senha que você cadastrou em Firebase Authentication.
+
+IMPORTANTE SOBRE SEGURANÇA
+As regras incluídas permitem que qualquer usuário autenticado leia e altere solicitações.
+Elas são apenas uma etapa de desenvolvimento, NÃO são adequadas para produção com dados pessoais.
+Antes de usar dados reais, implemente perfis e permissões restritas e valide as regras.
+
+OBSERVAÇÃO
+A configuração Firebase foi reaproveitada da configuração já fornecida nesta conversa.
