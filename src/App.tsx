@@ -1,10 +1,11 @@
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import type { FormEvent } from "react";
 import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut,
-  User,
 } from "firebase/auth";
+import type { User } from "firebase/auth";
 import {
   addDoc,
   collection,
@@ -235,7 +236,7 @@ export default function App() {
         <div className="side-bottom"><span className="user-email">{user.email}</span><button className="nav" onClick={() => signOut(auth)}><LogOut size={18}/> Sair</button></div>
       </aside>
       <main className="main-content">
-        <header className="topbar"><div><span className="eyebrow">CENTRO DE EXCELÊNCIA JOANA DE FREITAS BARBOSA</span><h1>{pagina}</h1></div><div className="secure"><ShieldCheck size={18}/> Acesso autenticado</div></header>
+        <header className="topbar"><div><span className="eyebrow">CENTRO DE EXCELÊNCIA DE EDUCAÇÃO EM TEMPO INTEGRAL E PROFISSIONAL JOANA DE FREITAS BARBOSA</span><h1>{pagina}</h1></div><div className="secure"><ShieldCheck size={18}/> Acesso autenticado</div></header>
         {erroBanco && <div className="error banner"><AlertCircle size={18}/>{erroBanco}</div>}
         {pagina === "Dashboard" && <>
           <section className="stats">
