@@ -22,6 +22,8 @@ import {
   ClipboardList,
   FilePlus2,
   FileText,
+  FileCheck2,
+  Landmark,
   LayoutDashboard,
   LogOut,
   Search,
@@ -57,6 +59,15 @@ const prazoEm30Dias = () => {
   d.setDate(d.getDate() + 30);
   return d.toLocaleDateString("pt-BR");
 };
+
+function BrandMark({ small = false }: { small?: boolean }) {
+  return (
+    <div className={small ? "brand-mark small" : "brand-mark"} aria-label="Identidade visual CEJFB">
+      <Landmark className="brand-mark-building" strokeWidth={1.8} />
+      <span className="brand-mark-document"><FileCheck2 strokeWidth={2} /></span>
+    </div>
+  );
+}
 
 export default function App() {
   const [user, setUser] = useState<User | null>(null);
@@ -211,7 +222,7 @@ export default function App() {
   if (!user) return (
     <main className="login-page">
       <form className="login-card" onSubmit={entrar}>
-        <div className="brand-mark"><FileText size={42} /></div>
+        <BrandMark />
         <h1>CEJFB</h1>
         <p>Sistema de Gestão de Documentos</p>
         <label>E-mail</label>
@@ -228,7 +239,7 @@ export default function App() {
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <div className="side-brand"><div className="brand-mark small"><FileText /></div><strong>CEJFB</strong><span>Gestão de Documentos</span></div>
+        <div className="side-brand"><BrandMark small /><strong>CEJFB</strong><span>Gestão de Documentos</span></div>
         <button className={pagina === "Dashboard" ? "nav active" : "nav"} onClick={() => setPagina("Dashboard")}><LayoutDashboard size={18}/> Dashboard</button>
         <button className={pagina === "Nova Solicitação" ? "nav active" : "nav"} onClick={() => setPagina("Nova Solicitação")}><FilePlus2 size={18}/> Nova Solicitação</button>
         <button className={pagina === "Lista" ? "nav active" : "nav"} onClick={() => setPagina("Lista")}><ClipboardList size={18}/> Solicitações</button>
@@ -258,8 +269,10 @@ export default function App() {
           <label>Tipo de documento<select name="tipo"><option>Certificado + Histórico</option><option>Transferência</option><option>Diploma</option></select></label>
           <div className="span-all"><button className="primary" disabled={salvando}>{salvando ? "Salvando..." : "Salvar solicitação"}</button></div>
         </form>}
-        {pagina === "Lista" && <section className="panel"><div className="list-heading"><h2>Solicitações cadastradas</h2><div className="search"><Search size={17}/><input placeholder="Buscar nome, CPF ou documento" value={busca} onChange={(e) => setBusca(e.target.value)}/></div></div>
-          {carregando ? <p>Carregando...</p> : filtrados.map((d) => <article className="request" key={d.id}>
+        {pagina === "Lista" && <section className="panel"><div className="list-heading"><div><h2>Consultar solicitações</h2><p className="list-subtitle">Os registros só serão exibidos depois de uma pesquisa.</p></div><div className="search"><Search size={17}/><input placeholder="Digite nome, CPF ou documento" value={busca} onChange={(e) => setBusca(e.target.value)}/>{busca && <button type="button" className="clear-search" onClick={() => setBusca("")} aria-label="Limpar pesquisa">×</button>}</div></div>
+          {!busca.trim() ? <div className="search-empty"><Search size={30}/><strong>Pesquise uma solicitação</strong><span>Digite o nome do estudante, CPF ou tipo de documento para consultar.</span></div>
+            : carregando ? <p className="muted">Carregando...</p>
+            : filtrados.map((d) => <article className="request" key={d.id}>
             <div className="request-head"><div><h3>{d.nome}</h3><span>{d.tipo} · CPF {d.cpf}</span></div><span className={`status ${d.status.toLowerCase()}`}>{d.status}</span></div>
             <div className="details"><span>Nascimento: {d.nascimento}</span><span>Telefone: {d.telefone}</span><span>Prazo: {d.prazo || "Suspenso por pendência"}</span></div>
             {(d.pendencias || []).map((p, i) => <div className="pendency" key={`${d.id}-${i}`}><strong>Pendência {i + 1}:</strong> {p.descricao} <span>Aberta: {p.criadaEm}{p.resolvidaEm ? ` · Resolvida: ${p.resolvidaEm}` : ""}</span></div>)}
@@ -270,7 +283,7 @@ export default function App() {
               {d.status === "Assinado" && <button className="button success-button" onClick={() => alterarStatus(d, "Entregue")}>Entregue</button>}
             </div>
           </article>)}
-          {!carregando && !filtrados.length && <p className="muted">Nenhuma solicitação encontrada.</p>}
+          {!!busca.trim() && !carregando && !filtrados.length && <div className="search-empty compact"><strong>Nenhuma solicitação encontrada</strong><span>Confira os dados digitados e tente novamente.</span></div>}
         </section>}
         {pagina === "Relatórios" && <section className="panel"><h2>Resumo de solicitações</h2><p>Total: <strong>{dados.length}</strong></p><p>Pendentes: <strong>{pendentes}</strong></p><p>Assinados: <strong>{dados.filter((d) => d.status === "Assinado").length}</strong></p><p>Entregues: <strong>{dados.filter((d) => d.status === "Entregue").length}</strong></p></section>}
       </main>
